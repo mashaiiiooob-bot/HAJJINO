@@ -11,17 +11,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/src/styles/tokens.css" />
-  <link rel="stylesheet" href="/src/styles/base.css" />
-  <link rel="stylesheet" href="/src/styles/effects.css" />
-  <link rel="stylesheet" href="/src/styles/components.css" />
-  <link rel="stylesheet" href="/src/styles/overlays.css" />
-  <link rel="stylesheet" href="/src/styles/sidebar.css" />
-  <link rel="stylesheet" href="/src/styles/header.css" />
-  <link rel="stylesheet" href="/src/styles/auth.css" />
-  <link rel="stylesheet" href="/src/styles/dashboard.css" />
-  <link rel="stylesheet" href="/src/styles/game.css" />
-  <link rel="stylesheet" href="/src/styles/profile.css" />
+  <link rel="stylesheet" href="./src/styles/tokens.css" />
+  <link rel="stylesheet" href="./src/styles/base.css" />
+  <link rel="stylesheet" href="./src/styles/effects.css" />
+  <link rel="stylesheet" href="./src/styles/components.css" />
+  <link rel="stylesheet" href="./src/styles/overlays.css" />
+  <link rel="stylesheet" href="./src/styles/sidebar.css" />
+  <link rel="stylesheet" href="./src/styles/header.css" />
+  <link rel="stylesheet" href="./src/styles/auth.css" />
+  <link rel="stylesheet" href="./src/styles/dashboard.css" />
+  <link rel="stylesheet" href="./src/styles/game.css" />
+  <link rel="stylesheet" href="./src/styles/profile.css" />
 </head>
 <body>
   <div id="loading-screen" aria-hidden="true">
@@ -48,11 +48,14 @@
 
   <div id="toast-region" role="status" aria-live="polite"></div>
 
-  <!-- Runtime config — overridden per-environment by the deploy pipeline (see /client/public/env.js) -->
   <script>
-    window.__ENV__ = window.__ENV__ || { API_URL: 'http://localhost:4000/api', SOCKET_URL: 'http://localhost:4000' };
+    window.__ENV__ = window.__ENV__ || {
+      API_URL: 'http://localhost:4000/api',
+      SOCKET_URL: 'http://localhost:4000'
+    };
   </script>
+
   <script src="https://cdn.socket.io/4.7.5/socket.io.min.js" defer></script>
-  <script type="module" src="/src/main.js"></script>
+  <script type="module" src="./src/main.js"></script>
 </body>
 </html>
