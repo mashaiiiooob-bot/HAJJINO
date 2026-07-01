@@ -1,11 +1,11 @@
-import { setAccessToken } from './api.js';
-
 const listeners = new Set();
 let currentUser = null;
 
 function emit() {
   listeners.forEach((fn) => fn(currentUser));
 }
+
+export function setAccessToken() {}
 
 export const AuthStore = {
   get user() {
@@ -17,25 +17,34 @@ export const AuthStore = {
     return () => listeners.delete(fn);
   },
 
-  async register() {
-    return true;
-  },
-
-  async login() {
+  async register({ username, email }) {
     currentUser = {
       id: 1,
-      username: "demo",
-      displayName: "کاربر آزمایشی",
+      username,
+      displayName: username,
+      email,
       coins: 10000,
       xp: 2500,
-      rank: "Gold"
+      rank: "Gold",
+    };
+    emit();
+    return currentUser;
+  },
+
+  async login({ identifier }) {
+    currentUser = {
+      id: 1,
+      username: identifier,
+      displayName: identifier,
+      coins: 10000,
+      xp: 2500,
+      rank: "Gold",
     };
     emit();
     return currentUser;
   },
 
   async logout() {
-    setAccessToken(null);
     currentUser = null;
     emit();
   },
@@ -47,7 +56,7 @@ export const AuthStore = {
       displayName: "کاربر آزمایشی",
       coins: 10000,
       xp: 2500,
-      rank: "Gold"
+      rank: "Gold",
     };
     emit();
     return currentUser;
@@ -59,7 +68,7 @@ export const AuthStore = {
   },
 };
 
-document.addEventListener('auth:expired', () => {
+document.addEventListener("auth:expired", () => {
   currentUser = null;
   emit();
 });
